@@ -45,6 +45,7 @@ function LoginInner() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [showDemoProfiles, setShowDemoProfiles] = useState(false);
   const [busy, setBusy] = useState(false);
 
   function fillDemo(e: string, p: string, label: string) {
@@ -78,12 +79,10 @@ function LoginInner() {
 
   return (
     <div className="relative min-h-[calc(100vh-64px)] w-full overflow-hidden bg-cream">
-      {/* Background ambient decorative blurs */}
       <div className="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full bg-forest/10 blur-3xl" />
       <div className="pointer-events-none absolute -right-40 top-1/3 h-96 w-96 rounded-full bg-gold/15 blur-3xl" />
 
       <div className="mx-auto flex min-h-[calc(100vh-64px)] max-w-7xl flex-col lg:flex-row">
-        {/* Left Side: Brand Story & Tourism Visual */}
         <div className="relative flex flex-1 flex-col justify-between overflow-hidden bg-forest px-8 py-12 text-cream lg:px-16 lg:py-20">
           <div className="absolute inset-0 opacity-30 mix-blend-overlay">
             <Image
@@ -106,7 +105,6 @@ function LoginInner() {
             </p>
           </div>
 
-          {/* Testimonial / Features Pill */}
           <div className="relative z-10 my-8 space-y-3">
             <div className="flex items-center gap-3 rounded-2xl bg-cream/10 p-4 backdrop-blur-md">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold text-forest">
@@ -133,10 +131,8 @@ function LoginInner() {
           </div>
         </div>
 
-        {/* Right Side: Luxury Sign In Portal */}
         <div className="flex flex-1 items-center justify-center px-6 py-12 lg:px-16">
           <div className="w-full max-w-md">
-            {/* Header */}
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-moss">Secure Portal</span>
               <h2 className="mt-1 font-serif text-3xl font-semibold text-forest">Sign in to your account</h2>
@@ -148,30 +144,41 @@ function LoginInner() {
               </p>
             </div>
 
-            {/* Quick Demo Switcher */}
-            <div className="mt-6 rounded-2xl border border-forest/10 bg-white/80 p-4 shadow-sm backdrop-blur-sm">
-              <div className="flex items-center justify-between">
-                <span className="flex items-center gap-1.5 text-xs font-semibold text-forest">
-                  <UserCheck size={14} className="text-gold-600" /> 1-Click Demo Profiles
-                </span>
-                <span className="text-[11px] text-forest/60">Tap to auto-fill</span>
-              </div>
-              <div className="mt-2.5 grid grid-cols-3 gap-2">
-                {DEMO_ACCOUNTS.map((demo) => (
-                  <button
-                    key={demo.role}
-                    type="button"
-                    onClick={() => fillDemo(demo.email, demo.password, demo.title)}
-                    className={`flex flex-col items-center justify-center rounded-xl border p-2 text-center transition-all ${demo.accent}`}
-                  >
-                    <span className="text-xs font-bold">{demo.role}</span>
-                    <span className="mt-0.5 text-[10px] opacity-80">{demo.badge}</span>
-                  </button>
-                ))}
-              </div>
+            <div className="mt-5">
+              <button
+                type="button"
+                aria-expanded={showDemoProfiles}
+                aria-controls="demo-profiles"
+                onClick={() => setShowDemoProfiles((visible) => !visible)}
+                className="text-xs font-medium text-forest/60 underline decoration-forest/30 underline-offset-4 transition hover:text-forest"
+              >
+                {showDemoProfiles ? "Hide demo profiles" : "Show demo profiles"}
+              </button>
+              {showDemoProfiles && (
+                <div id="demo-profiles" className="mt-3 rounded-2xl border border-forest/10 bg-white/80 p-4 shadow-sm backdrop-blur-sm">
+                  <div className="flex items-center justify-between">
+                    <span className="flex items-center gap-1.5 text-xs font-semibold text-forest">
+                      <UserCheck size={14} className="text-gold-600" /> 1-Click Demo Profiles
+                    </span>
+                    <span className="text-[11px] text-forest/60">Tap to auto-fill</span>
+                  </div>
+                  <div className="mt-2.5 grid grid-cols-3 gap-2">
+                    {DEMO_ACCOUNTS.map((demo) => (
+                      <button
+                        key={demo.role}
+                        type="button"
+                        onClick={() => fillDemo(demo.email, demo.password, demo.title)}
+                        className={`flex flex-col items-center justify-center rounded-xl border p-2 text-center transition-all ${demo.accent}`}
+                      >
+                        <span className="text-xs font-bold">{demo.role}</span>
+                        <span className="mt-0.5 text-[10px] opacity-80">{demo.badge}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
-            {/* Form */}
             <form onSubmit={onSubmit} className="mt-6 space-y-4">
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-forest/80">
@@ -223,7 +230,7 @@ function LoginInner() {
               <button
                 type="submit"
                 disabled={busy}
-                className="group mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-forest py-3.5 text-sm font-semibold text-cream shadow-md transition-all hover:bg-forest-800 disabled:opacity-60"
+                className="group mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-forest py-3.5 text-sm font-semibold text-cream shadow-md transition-all hover:bg-forest-800 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {busy ? (
                   <span className="inline-flex items-center gap-2">
@@ -239,7 +246,6 @@ function LoginInner() {
               </button>
             </form>
 
-            {/* Security note */}
             <div className="mt-8 flex items-center justify-center gap-2 text-center text-xs text-forest/60">
               <ShieldCheck size={14} className="text-emerald-700" />
               <span>Encrypted JWT Sessions · Supabase & Render Ready</span>
